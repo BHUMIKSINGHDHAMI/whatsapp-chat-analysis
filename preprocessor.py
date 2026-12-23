@@ -5,14 +5,12 @@ import pandas as pd
 
 def preprocess(data):
 
-    # Match WhatsApp timestamps:
-    # [1/14/26, 11:27:25 AM]
+   
     pattern = (
         r'\[\d{1,2}/\d{1,2}/\d{2,4},\s'
         r'\d{1,2}:\d{2}:\d{2}\s[AP]M\]\s'
     )
 
-    # Split messages using timestamps
     messages = re.split(pattern, data)[1:]
     dates = re.findall(pattern, data)
 
